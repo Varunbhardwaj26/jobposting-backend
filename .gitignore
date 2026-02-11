@@ -1,0 +1,4 @@
+.env
+__pycache__
+*.pyc
+printf "\n# Python cache\n__pycache__/\n*.pyc\n" >> .gitignore

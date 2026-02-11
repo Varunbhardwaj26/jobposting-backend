@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 Base = declarative_base()
 
-
+#for url to docker db
 data = "postgresql://company:root@localhost:5434/job_portal_db"
 
 engine = create_engine(data)
