@@ -10,7 +10,7 @@ router = APIRouter()
 #
 
 @router.put("/create-superadmin")
-def create_admin(admin: AdminCreate ,db: Session = Depends(get_db)):   #
+def create_superadmin(admin: AdminCreate ,db: Session = Depends(get_db)):   #
     existing_user = db.query(Admin).filter(Admin.email == admin.email).first()
     if existing_user:
         raise HTTPException(

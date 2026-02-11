@@ -11,12 +11,12 @@ router = APIRouter()
 
 @router.get("/open_jobs_user", response_model= List[JobResponse])
 def open_jobs(db:Session = Depends(get_db)):
-    jobs = db.query(Job).filter(Job.is_open == True).order_by(Job.id.asc()).all()
+    jobs = db.query(Job).filter(Job.is_open).order_by(Job.id.asc()).all()
     return jobs
 
 @router.get("/User_search_jobs_by_title", response_model= List[JobResponse])
 def user_title(title : str, db: Session = Depends(get_db)):
-    jobs = db.query(Job).filter(Job.title.ilike(f"%{title}%"), Job.is_open == True).order_by(Job.id.asc()).all()
+    jobs = db.query(Job).filter(Job.title.ilike(f"%{title}%"), Job.is_open).order_by(Job.id.asc()).all()
     if not jobs:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Jobs not found")
     return jobs
